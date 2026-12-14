@@ -13,7 +13,7 @@ exports.handler = async function (context, event, callback) {
         .fetch()
         .catch(err => console.error("postCall reservation fetch failed: " + err.message));
 
-    if (!['completed', 'accepted'].includes(reservation.reservationStatus)) {
+    if (reservation && !['completed', 'accepted'].includes(reservation.reservationStatus)) {
       // If someone else answered the call or the caller hung up, let the operator know what happened
       // Then end the call
       ['canceled', 'rescinded'].includes(reservation.reservationStatus)
