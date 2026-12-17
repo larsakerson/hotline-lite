@@ -1,6 +1,5 @@
 exports.handler = async function (context, event, callback) {
-  !!context.DEBUG || context.DEBUG == '0' ? console.log = console.warn = () => {} : '';
-  
+  //console.log("POSTCALL " + event.taskSid + " " + event.language + " " + event.callerFrom);
   const { sayAttrs, sayLangMap, loadMessages } = require(Runtime.getAssets()['/language.js'].path);
   const messages = loadMessages([event.language])[event.language];
   const twiml = new Twilio.twiml.VoiceResponse();
